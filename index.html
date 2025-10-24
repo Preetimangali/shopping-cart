@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Style Sphere - Fashion Shopping Cart</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="logo">
+                <img src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNDAiIGhlaWdodD0iNDAiIHZpZXdCb3g9IjAgMCA0MCA0MCIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPGNpcmNsZSBjeD0iMjAiIGN5PSIyMCIgcj0iMjAiIGZpbGw9IiNGRjYzNDciLz4KPHN2ZyB4PSI4IiB5PSI4IiB3aWR0aD0iMjQiIGhlaWdodD0iMjQiIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPHBhdGggZD0iTTEyIDJMMTMuMDkgOC4yNkwyMCA5TDEzLjA5IDE1Ljc0TDEyIDIyTDEwLjkxIDE1Ljc0TDQgOUwxMC45MSA4LjI2TDEyIDJaIiBmaWxsPSJ3aGl0ZSIvPgo8L3N2Zz4KPC9zdmc+" alt="Style Sphere Logo">
+                <span>Style Sphere</span>
+            </div>
+            
+            <!-- Search Bar -->
+            <div class="search-container">
+                <input type="text" id="searchInput" placeholder="Search for clothes, brands, styles...">
+                <button id="searchBtn"><i class="fas fa-search"></i></button>
+                <button id="clearSearchBtn" style="display: none;"><i class="fas fa-times"></i></button>
+            </div>
+            
+            <!-- Navigation -->
+            <nav class="nav">
+                <ul>
+                    <li><a href="#home" class="nav-link active">Home</a></li>
+                    <li><a href="#men" class="nav-link">Men</a></li>
+                    <li><a href="#women" class="nav-link">Women</a></li>
+                    <li><a href="#trending" class="nav-link">Trending</a></li>
+                </ul>
+            </nav>
+            
+            <!-- Cart and Wishlist -->
+            <div class="header-actions">
+                <button class="action-btn" id="wishlistBtn">
+                    <i class="fas fa-heart"></i>
+                    <span class="badge" id="wishlistCount">0</span>
+                </button>
+                <button class="action-btn" id="cartBtn">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span class="badge" id="cartCount">0</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main">
+        <!-- Hero Section -->
+        <section id="home" class="hero">
+            <div class="hero-content">
+                <h1>Discover Your Style</h1>
+                <p>Shop the latest fashion trends for men and women</p>
+                <button class="cta-btn">Shop Now</button>
+            </div>
+        </section>
+
+        <!-- Trending Section -->
+        <section id="trending" class="section">
+            <div class="container">
+                <h2 class="section-title">🔥 Trending Now</h2>
+                <div class="products-grid" id="trendingProducts">
+                    <!-- Trending products will be loaded here -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Men's Section -->
+        <section id="men" class="section">
+            <div class="container">
+                <h2 class="section-title">👔 Men's Collection</h2>
+                <div class="category-filters">
+                    <button class="filter-btn active" data-category="all">All</button>
+                    <button class="filter-btn" data-category="shirts">Shirts</button>
+                    <button class="filter-btn" data-category="pants">Pants</button>
+                    <button class="filter-btn" data-category="shoes">Shoes</button>
+                    <button class="filter-btn" data-category="accessories">Accessories</button>
+                </div>
+                <div class="products-grid" id="menProducts">
+                    <!-- Men's products  -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Women's Section -->
+        <section id="women" class="section">
+            <div class="container">
+                <h2 class="section-title"> Women's Collection</h2>
+                <div class="category-filters">
+                    <button class="filter-btn active" data-category="all">All</button>
+                    <button class="filter-btn" data-category="dresses">Dresses</button>
+                    <button class="filter-btn" data-category="tops">Tops</button>
+                    <button class="filter-btn" data-category="shoes">Shoes</button>
+                    <button class="filter-btn" data-category="accessories">Accessories</button>
+                </div>
+                <div class="products-grid" id="womenProducts">
+                    <!-- Women's products will be loaded here -->
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Cart Modal -->
+    <div id="cartModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Shopping Cart</h3>
+                <span class="close" id="closeCart">&times;</span>
+            </div>
+            <div class="modal-body">
+                <div id="cartItems">
+                    <!-- Cart items will be displayed here -->
+                </div>
+                <div class="cart-total">
+                    <h4>Total: $<span id="cartTotal">0.00</span></h4>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" id="clearCart">Clear Cart</button>
+                <button class="btn btn-primary" id="checkout">Checkout</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Wishlist Modal -->
+    <div id="wishlistModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Wishlist</h3>
+                <span class="close" id="closeWishlist">&times;</span>
+            </div>
+            <div class="modal-body">
+                <div id="wishlistItems">
+                    <!-- Wishlist items will be displayed here -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Product Modal -->
+    <div id="productModal" class="modal">
+        <div class="modal-content product-modal">
+            <span class="close" id="closeProduct">&times;</span>
+            <div id="productDetails">
+                <!-- Product -->
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
